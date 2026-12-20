@@ -1,6 +1,6 @@
 # Assignment-Dec12-Dec13-Week7
 Week7 Assignment
-# About API Collections in Postman Folder
+# About API Collections in Postman
 * In each Http request using the endpoint URI we have validated the request and response using POST, GET, Update and Delete.
 * We have created the CRUD operations for Account, Case, Opportunity and Contact/ And also for the Service application we have created the Change Request.
 
