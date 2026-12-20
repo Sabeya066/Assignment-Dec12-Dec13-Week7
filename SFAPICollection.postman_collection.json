@@ -1,0 +1,260 @@
+{
+  "info": {
+    "_postman_id": "390524e1-c694-4b26-adb5-905995afe444",
+    "name": "SFAPICollection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58899937",
+    "_collection_link": "https://go.postman.co/collection/58899937-390524e1-c694-4b26-adb5-905995afe444?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Generate Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var responseBody = pm.response.json();",
+              "console.log(responseBody);",
+              "var acctoken = responseBody.access_token",
+              "pm.globals.set(\"a_token\", acctoken);",
+              "",
+              "var insta_url = responseBody.instance_url;",
+              "pm.collectionVariables.set(\"instance_url\", insta_url)",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "key": "client_id",
+              "value": "{{salesforce_consumer_key_11n8}}"
+            },
+            {
+              "key": "client_secret",
+              "value": "D1DFEE24EE6B4384CFE9EA53E84D51DD700C7743FB823C1F95DC528038F7718C"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://orgfarm-9bfd367051-dev-ed.develop.my.salesforce.com/services/oauth2/token",
+          "protocol": "https",
+          "host": [
+            "orgfarm-9bfd367051-dev-ed",
+            "develop",
+            "my",
+            "salesforce",
+            "com"
+          ],
+          "path": [
+            "services",
+            "oauth2",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Account",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "",
+              "let response = pm.response.json()",
+              "let accId = response.id",
+              "pm.environment.set(\"accId\", accId)"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{a_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Name\":\"SabeyaAbdul\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{instance_url}}/services/data/v65.0/sobjects/Account/",
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Account",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{a_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Name\":\"Sunitha\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{instance_url}}/services/data/v65.0/sobjects/Account/{{accId}}",
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Account",
+            "{{accId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fetch Request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{a_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{instance_url}}/services/data/v65.0/sobjects/Account/{{accId}}",
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Account",
+            "{{accId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{a_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{instance_url}}/services/data/v65.0/sobjects/Account/{{accId}}",
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Account",
+            "{{accId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "salesforce_consumer_key_11n8",
+      "secret": true
+    },
+    {
+      "key": "salesforce_access_token_0mm0",
+      "secret": true
+    },
+    {
+      "key": "instance_url",
+      "value": ""
+    }
+  ]
+}

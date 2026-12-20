@@ -1,0 +1,237 @@
+{
+  "info": {
+    "_postman_id": "e172c0cb-c32a-41ca-a46e-d67dbf0a682a",
+    "name": "SFContact",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58899937",
+    "_collection_link": "https://go.postman.co/collection/58899937-e172c0cb-c32a-41ca-a46e-d67dbf0a682a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GenerateToken-Contact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "let response = pm.response.json();",
+              "let a_TokenOfContact = response.access_token;",
+              "let i_UrlOfContact = response.instance_url;",
+              "",
+              "pm.globals.set(\"a_TokenOfContact\", a_TokenOfContact);",
+              "pm.collectionVariables.set(\"i_UrlOfContact\", i_UrlOfContact);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "key": "client_id",
+              "value": "{{salesforce_consumer_key_11n8}}"
+            },
+            {
+              "key": "client_secret",
+              "value": "D1DFEE24EE6B4384CFE9EA53E84D51DD700C7743FB823C1F95DC528038F7718C"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://orgfarm-9bfd367051-dev-ed.develop.my.salesforce.com/services/oauth2/token",
+          "protocol": "https",
+          "host": [
+            "orgfarm-9bfd367051-dev-ed",
+            "develop",
+            "my",
+            "salesforce",
+            "com"
+          ],
+          "path": [
+            "services",
+            "oauth2",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fetch-Contact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let response = pm.response.json();",
+              "let contactId = response.recentItems[0].Id;",
+              "pm.collectionVariables.set(\"contactId\", contactId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{a_TokenOfContact}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{i_UrlOfContact}}/services/data/v65.0/sobjects/Contact",
+          "host": [
+            "{{i_UrlOfContact}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Contact"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update-Contact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "console.log(pm.response.code);",
+              "",
+              "pm.test(\"Status code verification\", function () {",
+              "    pm.response.to.have.status(204);",
+              "    pm.expect(pm.response.status).to.eql(\"No Content\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{a_TokenOfContact}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\r\n\"Phone\":\"7867565667\",\r\n\"Email\":\"sabeya066@gmail.com\",\r\n\"Title\":\"Ms\",\r\n\"Department\":\"QA\"\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{i_UrlOfContact}}/services/data/v65.0/sobjects/Contact/{{contactId}}",
+          "host": [
+            "{{i_UrlOfContact}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Contact",
+            "{{contactId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete-Contact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "console.log(pm.response.code);",
+              "",
+              "pm.test(\"Status code is 204\", function () {",
+              "    pm.response.to.have.status(204);",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{a_TokenOfContact}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{i_UrlOfContact}}/services/data/v65.0/sobjects/Contact/{{contactId}}",
+          "host": [
+            "{{i_UrlOfContact}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Contact",
+            "{{contactId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "i_UrlOfContact",
+      "value": ""
+    },
+    {
+      "key": "contactId",
+      "value": ""
+    },
+    {
+      "key": "salesforce_consumer_key_11n8",
+      "secret": true
+    }
+  ]
+}

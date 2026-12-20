@@ -1,0 +1,299 @@
+{
+  "info": {
+    "_postman_id": "f1f82ea5-f0d6-4ac2-961d-7731302d8bd7",
+    "name": "SFCase",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58899937",
+    "_collection_link": "https://go.postman.co/collection/58899937-f1f82ea5-f0d6-4ac2-961d-7731302d8bd7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Generate Token- Case",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "let response = pm.response.json();",
+              "let a_TokenOfCase = response.access_token",
+              "pm.globals.set(\"access_TokenOfCase\", a_TokenOfCase);",
+              "",
+              "let i_UrlOfCase = response.instance_url",
+              "pm.collectionVariables.set(\"instance_UrlOfCase\", i_UrlOfCase);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "key": "client_id",
+              "value": "{{salesforce_consumer_key_11n8}}"
+            },
+            {
+              "key": "client_secret",
+              "value": "D1DFEE24EE6B4384CFE9EA53E84D51DD700C7743FB823C1F95DC528038F7718C"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://orgfarm-9bfd367051-dev-ed.develop.my.salesforce.com/services/oauth2/token",
+          "protocol": "https",
+          "host": [
+            "orgfarm-9bfd367051-dev-ed",
+            "develop",
+            "my",
+            "salesforce",
+            "com"
+          ],
+          "path": [
+            "services",
+            "oauth2",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create-Case",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "",
+              "console.log(\"Status code\", pm.response.code)",
+              "",
+              "pm.test(\"Verify the status code as 201\",function(){",
+              "    pm.response.to.have.status(201);",
+              "})",
+              "",
+              "let response = pm.response.json();",
+              "let caseId = response.id;",
+              "pm.globals.set(\"caseId\", caseId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_TokenOfCase}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\r\n\"status\":\"Escalated\",\r\n\"Origin\":\"Email\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{instance_UrlOfCase}}/services/data/v62.0/sobjects/Case",
+          "host": [
+            "{{instance_UrlOfCase}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v62.0",
+            "sobjects",
+            "Case"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fetch-Case",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "let response = pm.response.json();",
+              "let caseNumber = response.CaseNumber;",
+              "pm.collectionVariables.set(\"caseNumber\", caseNumber);",
+              "",
+              "console.log(pm.response.code);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_TokenOfCase}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{instance_UrlOfCase}}/services/data/v62.0/sobjects/Case/{{caseId}}",
+          "host": [
+            "{{instance_UrlOfCase}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v62.0",
+            "sobjects",
+            "Case",
+            "{{caseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update-Case",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_TokenOfCase}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\r\n\"Status\": \"Working\",\r\n\"Priority\":\"Low\",\r\n\"Origin\":\"Phone\",\r\n\"SLAViolation__c\":\"No\"\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{instance_UrlOfCase}}/services/data/v62.0/sobjects/Case/{{caseId}}",
+          "host": [
+            "{{instance_UrlOfCase}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v62.0",
+            "sobjects",
+            "Case",
+            "{{caseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Case",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "console.log(pm.response.code);",
+              "",
+              "pm.test(\"To check the status code of delete\", function(){",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_TokenOfCase}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{instance_UrlOfCase}}/services/data/v62.0/sobjects/Case/{{caseId}}",
+          "host": [
+            "{{instance_UrlOfCase}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v62.0",
+            "sobjects",
+            "Case",
+            "{{caseId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "instance_UrlOfCase",
+      "value": ""
+    },
+    {
+      "key": "caseNumber",
+      "value": ""
+    },
+    {
+      "key": "salesforce_consumer_key_11n8",
+      "secret": true
+    }
+  ]
+}

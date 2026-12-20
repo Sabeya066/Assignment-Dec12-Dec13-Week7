@@ -1,0 +1,267 @@
+{
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/58899937-1231f6d9-cf5d-44f3-98c1-a1392811f53b?source=collection_link",
+    "_exporter_id": "58899937",
+    "_postman_id": "1231f6d9-cf5d-44f3-98c1-a1392811f53b",
+    "name": "SFOpportunity",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "",
+              "let response = pm.response.json();",
+              "let a_token2 = response.access_token;",
+              "pm.globals.set(\"access_token\", a_token2);",
+              "",
+              "let i_url2 = response.instance_url;",
+              "pm.collectionVariables.set(\"instance_url\", i_url2);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Generate Token- Opportunity",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "key": "client_id",
+              "value": "{{vault:salesforce_consumer_key_11n8}}"
+            },
+            {
+              "key": "client_secret",
+              "value": "D1DFEE24EE6B4384CFE9EA53E84D51DD700C7743FB823C1F95DC528038F7718C"
+            }
+          ]
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "orgfarm-9bfd367051-dev-ed",
+            "develop",
+            "my",
+            "salesforce",
+            "com"
+          ],
+          "path": [
+            "services",
+            "oauth2",
+            "token"
+          ],
+          "protocol": "https",
+          "raw": "https://orgfarm-9bfd367051-dev-ed.develop.my.salesforce.com/services/oauth2/token"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "",
+              "let response = pm.response.json();",
+              "let idOfOpportunity = response.id;",
+              "pm.globals.set(\"opportunityId\", idOfOpportunity);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Create Opportunity",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{access_token}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n\r\n\"Name\": \"QAProfileShortlisted\",\r\n\"CloseDate\":\"2026-12-17\",\r\n\"StageName\":\"Qualification\"\r\n\r\n}"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Opportunity"
+          ],
+          "raw": "{{instance_url}}/services/data/v65.0/sobjects/Opportunity"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "",
+              "let response = pm.response.json();",
+              "let idOfFirstFetched = response.recentItems[0].Id;",
+              "pm.collectionVariables.set(\"firstOpportunityId\", idOfFirstFetched);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Fetch Opportunity",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{access_token}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Opportunity"
+          ],
+          "raw": "{{instance_url}}/services/data/v65.0/sobjects/Opportunity"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Opportunity",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{access_token}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n\r\n\"Type\":\"New Customer\",\r\n\"StageName\":\"Prospecting\"\r\n\r\n}"
+        },
+        "header": [],
+        "method": "PATCH",
+        "url": {
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Opportunity",
+            "{{opportunityId}}"
+          ],
+          "raw": "{{instance_url}}/services/data/v65.0/sobjects/Opportunity/{{opportunityId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Opportunity",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{access_token}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "DELETE",
+        "url": {
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "services",
+            "data",
+            "v65.0",
+            "sobjects",
+            "Opportunity",
+            "{{firstOpportunityId}}"
+          ],
+          "raw": "{{instance_url}}/services/data/v65.0/sobjects/Opportunity/{{firstOpportunityId}}"
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "instance_url",
+      "value": ""
+    },
+    {
+      "key": "firstOpportunityId",
+      "value": ""
+    },
+    {
+      "key": "salesforce_consumer_key_11n8",
+      "secret": true
+    }
+  ]
+}
